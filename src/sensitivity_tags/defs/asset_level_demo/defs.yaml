@@ -1,0 +1,35 @@
+type: sensitivity_tags.components.asset_tag_inheritor.AssetTagInheritor
+
+# Depends on two sensitive sources -> inherits the highest sensitivity from both
+attributes:
+  spec:
+    key: customer_orders
+    group_name: asset_level
+    deps:
+      - raw_customers
+      - raw_patients
+    description: "Joins customer + patient data. Inherits critical/HIPAA from patients and high/GDPR from customers."
+---
+type: sensitivity_tags.components.asset_tag_inheritor.AssetTagInheritor
+
+# Depends only on a non-sensitive source -> inherits nothing
+attributes:
+  spec:
+    key: product_analytics
+    group_name: asset_level
+    deps:
+      - raw_products
+      - raw_page_views
+    description: "Product page view analytics. No sensitive upstream deps, so no sensitivity tags inherited."
+---
+type: sensitivity_tags.components.asset_tag_inheritor.AssetTagInheritor
+
+# Depends on one sensitive and one non-sensitive source
+attributes:
+  spec:
+    key: customer_browsing
+    group_name: asset_level
+    deps:
+      - raw_customers
+      - raw_page_views
+    description: "Customer browsing history. Inherits PII/high/GDPR from raw_customers even though raw_page_views is clean."

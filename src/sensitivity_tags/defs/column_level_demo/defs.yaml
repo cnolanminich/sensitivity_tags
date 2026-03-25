@@ -1,0 +1,63 @@
+type: sensitivity_tags.components.column_tag_inheritor.ColumnTagInheritor
+
+# Keeps some sensitive columns from raw_customers -> those columns inherit tags
+attributes:
+  spec:
+    key: customer_profiles
+    group_name: column_level
+    deps:
+      - raw_customers
+    description: "Customer profiles. Columns matching upstream names (email, full_name) inherit their sensitivity tags. customer_id and signup_date do not."
+  columns:
+    - name: customer_id
+      type: int
+    - name: email
+      type: string
+      description: "Inherited from raw_customers"
+    - name: full_name
+      type: string
+      description: "Inherited from raw_customers"
+    - name: signup_date
+      type: date
+---
+type: sensitivity_tags.components.column_tag_inheritor.ColumnTagInheritor
+
+# Drops all sensitive columns -> asset should have no sensitivity tags
+attributes:
+  spec:
+    key: anonymized_customers
+    group_name: column_level
+    deps:
+      - raw_customers
+    description: "Anonymized customer data. Only non-sensitive columns kept, so no sensitivity tags are inherited at column or asset level."
+  columns:
+    - name: customer_id
+      type: int
+    - name: signup_date
+      type: date
+    - name: email_domain
+      type: string
+      description: "Extracted domain — not PII"
+---
+type: sensitivity_tags.components.column_tag_inheritor.ColumnTagInheritor
+
+# Joins columns from two sources (one sensitive, one not)
+attributes:
+  spec:
+    key: patient_product_usage
+    group_name: column_level
+    deps:
+      - raw_patients
+      - raw_products
+    description: "Joins patient + product data. ssn column inherits critical/HIPAA from raw_patients. product_id and name inherit nothing."
+  columns:
+    - name: patient_id
+      type: int
+    - name: ssn
+      type: string
+      description: "From raw_patients — will inherit HIPAA/critical tags"
+    - name: product_id
+      type: int
+    - name: name
+      type: string
+      description: "Product name from raw_products — not sensitive"
