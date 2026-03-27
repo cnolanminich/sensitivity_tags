@@ -1,0 +1,43 @@
+type: sensitivity_tags.components.column_tag_inheritor.ColumnTagInheritor
+
+# Merges sensitive columns from two L2 assets — critical and high columns coexist
+attributes:
+  spec:
+    key: customer_health_view
+    group_name: column_level
+    deps:
+      - enriched_profiles
+      - clinical_products
+    description: "L3 — Unified health view. ssn inherits critical/HIPAA (3 levels from raw_patients). email/full_name inherit high/PII (3 levels from raw_customers)."
+  columns:
+    - name: email
+      type: string
+      description: "3 levels deep: raw_customers → customer_profiles → enriched_profiles → here"
+    - name: ssn
+      type: string
+      description: "3 levels deep: raw_patients → patient_product_usage → clinical_products → here"
+    - name: full_name
+      type: string
+      description: "3 levels deep from raw_customers"
+    - name: treatment_flag
+      type: boolean
+---
+type: sensitivity_tags.components.column_tag_inheritor.ColumnTagInheritor
+
+# Clean chain — anonymized_customers had no sensitive columns, stays clean
+attributes:
+  spec:
+    key: clean_product_summary
+    group_name: column_level
+    deps:
+      - anonymized_customers
+    description: "L3 — Product summary from anonymized data. All columns clean — email_domain is not PII, customer_id and purchase_count are safe."
+  columns:
+    - name: customer_id
+      type: int
+    - name: email_domain
+      type: string
+      description: "From anonymized_customers — still not PII"
+    - name: purchase_count
+      type: int
+      description: "Newly aggregated — no sensitivity"

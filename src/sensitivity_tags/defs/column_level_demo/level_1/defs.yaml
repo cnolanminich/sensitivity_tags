@@ -7,7 +7,7 @@ attributes:
     group_name: column_level
     deps:
       - raw_customers
-    description: "Customer profiles. Columns matching upstream names (email, full_name) inherit their sensitivity tags. customer_id and signup_date do not."
+    description: "L1 — Customer profiles. email and full_name inherit PII/high tags from raw_customers. customer_id and signup_date are clean."
   columns:
     - name: customer_id
       type: int
@@ -29,7 +29,7 @@ attributes:
     group_name: column_level
     deps:
       - raw_customers
-    description: "Anonymized customer data. Only non-sensitive columns kept, so no sensitivity tags are inherited at column or asset level."
+    description: "L1 — Anonymized customer data. Only non-sensitive columns kept, so no sensitivity tags inherited at any level."
   columns:
     - name: customer_id
       type: int
@@ -49,13 +49,13 @@ attributes:
     deps:
       - raw_patients
       - raw_products
-    description: "Joins patient + product data. ssn column inherits critical/HIPAA from raw_patients. product_id and name inherit nothing."
+    description: "L1 — Joins patient + product data. ssn inherits critical/HIPAA from raw_patients. product columns are clean."
   columns:
     - name: patient_id
       type: int
     - name: ssn
       type: string
-      description: "From raw_patients — will inherit HIPAA/critical tags"
+      description: "From raw_patients — inherits HIPAA/critical tags"
     - name: product_id
       type: int
     - name: name

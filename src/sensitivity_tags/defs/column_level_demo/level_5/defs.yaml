@@ -1,0 +1,38 @@
+type: sensitivity_tags.components.column_tag_inheritor.ColumnTagInheritor
+
+# The deepest sensitive asset — 5 levels of column tag propagation
+attributes:
+  spec:
+    key: final_compliance_report
+    group_name: column_level
+    deps:
+      - risk_assessment
+    description: "L5 — Final compliance report. ssn inherits critical/HIPAA (5 levels from raw_patients!). risk_score and review_status are clean."
+  columns:
+    - name: ssn
+      type: string
+      description: "5 levels deep: raw_patients → patient_product_usage → clinical_products → customer_health_view → risk_assessment → here"
+    - name: risk_score
+      type: float
+    - name: review_status
+      type: string
+      description: "Newly added — no sensitivity"
+---
+type: sensitivity_tags.components.column_tag_inheritor.ColumnTagInheritor
+
+# Clean chain all the way — 5 levels, never touched sensitive data
+attributes:
+  spec:
+    key: public_dashboard
+    group_name: column_level
+    deps:
+      - clean_product_summary
+    description: "L5 — Public dashboard. Clean all the way: raw_customers(anon) → anonymized_customers → clean_product_summary → here. No sensitive columns ever entered the chain."
+  columns:
+    - name: customer_id
+      type: int
+    - name: purchase_count
+      type: int
+    - name: trend_score
+      type: float
+      description: "Newly computed — no sensitivity"

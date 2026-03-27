@@ -5,6 +5,9 @@ upstream deps (from the COLUMN_SCHEMAS registry in sources.py). For each column
 in this asset that shares a name with an upstream column, it copies the upstream
 column's sensitivity tags. It also derives asset-level tags from the resulting
 column schema (the asset inherits the max sensitivity of its columns).
+
+Supports deep dependency chains: the COLUMN_SCHEMAS registry in sources.py
+contains schemas for all levels, allowing tag propagation through N levels.
 """
 
 from pathlib import Path
@@ -61,7 +64,8 @@ class ColumnTagInheritor(dg.Component, dg.Model, dg.Resolvable):
         # Derive asset-level tags from the column tags
         asset_tags = _derive_asset_tags_from_columns(output_columns)
         merged_tags = {**asset_tags, **(self.spec.tags or {})}
-        spec = self.spec.replace_attributes(tags=merged_tags)
+        merged_metadata = {**(self.spec.metadata or {}), "dagster/column_schema": schema}
+        spec = self.spec.replace_attributes(tags=merged_tags, metadata=merged_metadata)
 
         asset_name = spec.key.to_user_string().replace("/", "_")
 

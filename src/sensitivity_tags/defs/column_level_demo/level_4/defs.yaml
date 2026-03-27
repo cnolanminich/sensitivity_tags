@@ -1,0 +1,42 @@
+type: sensitivity_tags.components.column_tag_inheritor.ColumnTagInheritor
+
+# Keeps the most sensitive columns from customer_health_view
+attributes:
+  spec:
+    key: risk_assessment
+    group_name: column_level
+    deps:
+      - customer_health_view
+    description: "L4 — Risk assessment. ssn inherits critical/HIPAA (4 levels from raw_patients). email inherits high/PII (4 levels from raw_customers)."
+  columns:
+    - name: ssn
+      type: string
+      description: "4 levels deep: raw_patients → patient_product_usage → clinical_products → customer_health_view → here"
+    - name: email
+      type: string
+      description: "4 levels deep from raw_customers"
+    - name: risk_score
+      type: float
+      description: "Computed metric — no sensitivity"
+---
+type: sensitivity_tags.components.column_tag_inheritor.ColumnTagInheritor
+
+# Mixes clean L3 with sensitive L2 — email column contaminates
+attributes:
+  spec:
+    key: marketing_segments
+    group_name: column_level
+    deps:
+      - clean_product_summary
+      - enriched_profiles
+    description: "L4 — Marketing segments. email from enriched_profiles brings PII/high tags. email_domain from clean_product_summary stays clean."
+  columns:
+    - name: email
+      type: string
+      description: "From enriched_profiles — brings PII/high sensitivity"
+    - name: email_domain
+      type: string
+      description: "From clean_product_summary — still clean"
+    - name: segment_id
+      type: int
+      description: "Newly assigned — no sensitivity"

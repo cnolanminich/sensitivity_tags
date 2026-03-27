@@ -1,0 +1,42 @@
+type: sensitivity_tags.components.column_tag_inheritor.ColumnTagInheritor
+
+# Inherits email/full_name sensitivity from customer_profiles (transitive from raw_customers)
+attributes:
+  spec:
+    key: enriched_profiles
+    group_name: column_level
+    deps:
+      - customer_profiles
+    description: "L2 — Enriched profiles. email and full_name inherit PII/high tags transitively through customer_profiles. loyalty_tier is new and clean."
+  columns:
+    - name: email
+      type: string
+      description: "Transitive from raw_customers via customer_profiles"
+    - name: full_name
+      type: string
+      description: "Transitive from raw_customers via customer_profiles"
+    - name: signup_date
+      type: date
+    - name: loyalty_tier
+      type: string
+      description: "Newly computed — no sensitivity"
+---
+type: sensitivity_tags.components.column_tag_inheritor.ColumnTagInheritor
+
+# Inherits ssn sensitivity from patient_product_usage (transitive from raw_patients)
+attributes:
+  spec:
+    key: clinical_products
+    group_name: column_level
+    deps:
+      - patient_product_usage
+    description: "L2 — Clinical product assignments. ssn inherits critical/HIPAA transitively through patient_product_usage. treatment_flag is new."
+  columns:
+    - name: ssn
+      type: string
+      description: "Transitive from raw_patients via patient_product_usage"
+    - name: product_id
+      type: int
+    - name: treatment_flag
+      type: boolean
+      description: "Newly derived — no sensitivity"

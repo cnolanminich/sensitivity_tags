@@ -1,0 +1,22 @@
+type: sensitivity_tags.components.asset_tag_inheritor.AssetTagInheritor
+
+# Combines the two L2 assets — critical wins over high
+attributes:
+  spec:
+    key: customer_risk_score
+    group_name: asset_level
+    deps:
+      - customer_health_profile
+      - enriched_browsing
+    description: "L3 — Risk scoring from health profile + browsing. Inherits critical/HIPAA/GDPR/PII (critical wins from health profile)."
+---
+type: sensitivity_tags.components.asset_tag_inheritor.AssetTagInheritor
+
+# Chains through clean assets only — stays clean at L3
+attributes:
+  spec:
+    key: product_trends
+    group_name: asset_level
+    deps:
+      - product_analytics
+    description: "L3 — Trend analysis from product_analytics. Stays clean — no sensitivity tags at any point in the chain."

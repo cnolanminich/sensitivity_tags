@@ -1,0 +1,22 @@
+type: sensitivity_tags.components.asset_tag_inheritor.AssetTagInheritor
+
+# Inherits critical from customer_orders (which got it from raw_patients)
+attributes:
+  spec:
+    key: customer_health_profile
+    group_name: asset_level
+    deps:
+      - customer_orders
+    description: "L2 — Derived from customer_orders. Inherits critical/HIPAA/GDPR/PII (transitive from raw_patients + raw_customers)."
+---
+type: sensitivity_tags.components.asset_tag_inheritor.AssetTagInheritor
+
+# Mixes a sensitive L1 (customer_browsing) with a clean L1 (product_analytics)
+attributes:
+  spec:
+    key: enriched_browsing
+    group_name: asset_level
+    deps:
+      - customer_browsing
+      - product_analytics
+    description: "L2 — Merges browsing + product data. Inherits high/GDPR/PII from customer_browsing; product_analytics contributes nothing."

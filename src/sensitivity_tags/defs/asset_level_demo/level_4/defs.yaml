@@ -1,0 +1,22 @@
+type: sensitivity_tags.components.asset_tag_inheritor.AssetTagInheritor
+
+# Sensitive chain continues
+attributes:
+  spec:
+    key: compliance_report
+    group_name: asset_level
+    deps:
+      - customer_risk_score
+    description: "L4 — Compliance report from risk scores. Inherits critical/HIPAA/GDPR/PII (4 levels deep from raw_patients)."
+---
+type: sensitivity_tags.components.asset_tag_inheritor.AssetTagInheritor
+
+# Mixes a clean L3 with a sensitive L2 — sensitivity wins
+attributes:
+  spec:
+    key: targeted_offers
+    group_name: asset_level
+    deps:
+      - product_trends
+      - enriched_browsing
+    description: "L4 — Product offers personalized with browsing data. Clean product_trends gets 'contaminated' by enriched_browsing's high/GDPR/PII."

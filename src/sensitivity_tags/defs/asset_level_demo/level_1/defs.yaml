@@ -8,11 +8,11 @@ attributes:
     deps:
       - raw_customers
       - raw_patients
-    description: "Joins customer + patient data. Inherits critical/HIPAA from patients and high/GDPR from customers."
+    description: "L1 — Joins customer + patient data. Inherits critical/HIPAA from patients and high/GDPR from customers."
 ---
 type: sensitivity_tags.components.asset_tag_inheritor.AssetTagInheritor
 
-# Depends only on a non-sensitive source -> inherits nothing
+# Depends only on non-sensitive sources -> inherits nothing
 attributes:
   spec:
     key: product_analytics
@@ -20,7 +20,7 @@ attributes:
     deps:
       - raw_products
       - raw_page_views
-    description: "Product page view analytics. No sensitive upstream deps, so no sensitivity tags inherited."
+    description: "L1 — Product page view analytics. No sensitive upstream deps, so no sensitivity tags inherited."
 ---
 type: sensitivity_tags.components.asset_tag_inheritor.AssetTagInheritor
 
@@ -32,4 +32,4 @@ attributes:
     deps:
       - raw_customers
       - raw_page_views
-    description: "Customer browsing history. Inherits PII/high/GDPR from raw_customers even though raw_page_views is clean."
+    description: "L1 — Customer browsing history. Inherits PII/high/GDPR from raw_customers even though raw_page_views is clean."

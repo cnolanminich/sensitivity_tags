@@ -1,0 +1,22 @@
+type: sensitivity_tags.components.asset_tag_inheritor.AssetTagInheritor
+
+# The ultimate sensitive asset — 5 levels deep
+attributes:
+  spec:
+    key: executive_dashboard
+    group_name: asset_level
+    deps:
+      - compliance_report
+      - targeted_offers
+    description: "L5 — Executive view combining compliance + offers. Inherits critical/HIPAA/GDPR/PII (5 levels deep from raw_patients)."
+---
+type: sensitivity_tags.components.asset_tag_inheritor.AssetTagInheritor
+
+# Clean chain all the way through — 5 levels, still clean
+attributes:
+  spec:
+    key: public_product_metrics
+    group_name: asset_level
+    deps:
+      - product_trends
+    description: "L5 — Public-facing product metrics. Clean all the way through: raw_products → product_analytics → product_trends → here."
